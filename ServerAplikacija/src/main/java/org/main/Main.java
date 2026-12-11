@@ -95,30 +95,13 @@ class ObradaNiti extends Thread{
 //            }
 
             trenutnoStanje=Stanje.MENI_GOSTA;
-            out.println("Dobrodošao, uspešno si se povezao na server !");
+            out.println("Dobrodošao, uspešno si se povezao na server !\n\n");
             while (trenutnoStanje!=Stanje.EXIT) {
-//                String odgovor =in.readLine();
-////                System.out.println(odgovor);
-//                int odgovorN =-1;
-//                try {
-//                    odgovorN=Integer.parseInt(odgovor);
-//                }
-//                catch (Exception ex) {
-//                    out.println("Moraju se uneti samo brojevi od 1-5 ili eventualno 0 za izlaz !");
-//                    break;
-//                }
-//
-//                switch (odgovorN) {
-//                    case 1: {
-//                        out.println("Polumaraton (21 km) – subota, 17.04.2027. u 09:00, broj mesta: 30");
-//                        out.println("Trka na 10 km – subota, 17.04.2027. u 18:00, broj mesta: 40;");
-//                        out.println("Maraton (42 km) – nedelja, 18.04.2027. u 08:00, broj mesta: 20\n");
-//                    }
-//                }
 
                 switch (trenutnoStanje) {
                     case MENI_GOSTA -> {
-                        out.println("\t\t\t\t\t\t\tGLAVNI MENI (GOST)\n\t1: Slobodna mesta | 2: Brza prijava | 3: Dosadašnje prjiave | 4: Registracija  | 5: Login | 0: Izlaz\n");
+                        out.println("\t\t\t\t\t\t\tGLAVNI MENI (GOST)\n\t1: Slobodna mesta | 2: Brza prijava | 3: Dosadašnje prjiave | 4: Registracija  | 5: Login | 0: Izlaz");
+                        out.println("Unesi odgovor:");
                         String odgovorKorisnik = in.readLine();
                         int odgovorKorisnikInt = Integer.parseInt(odgovorKorisnik);
 
@@ -132,28 +115,29 @@ class ObradaNiti extends Thread{
                                         out.println(trka);
 
                                     }
-
-                                    out.println("");
                                 } catch (Exception e) {
-                                    out.println(e.getMessage()+"\n");
+                                    out.println(e.getMessage());
                                 }
 
                             }
                             break;
 
                             case 2: {
-                                out.println("Unesi ime:\n");
+
+
+
+                                out.println("Unesi ime:");
                                 String ime = in.readLine();
-                                out.println("Unesi prezime:\n");
+                                out.println("Unesi prezime:");
                                 String prezime = in.readLine();
-                                out.println("Unesi JMBG:\n");
+                                out.println("Unesi JMBG:");
 
                                 String JMBG = in.readLine();
 
 
                                 while (!AdditionalCheck.checkJMBG(JMBG)) {
                                     out.println("JMBG mora da sadrži 13 karaktera, prva dva su dani, druga dva mesec, naredna tri godina rođenja osobe !");
-                                    out.println("Unesi ponovo (JMBG) | 0: Izlaz :\n");
+                                    out.println("Unesi ponovo (JMBG) | 0: Izlaz :");
                                     JMBG = in.readLine();
                                     if (JMBG.equals("0")) {
                                         break opcijeGMSwitch;
@@ -162,37 +146,37 @@ class ObradaNiti extends Thread{
 
 
 
-                                out.println("Unesi email:\n");
+                                out.println("Unesi email:");
                                 String email = in.readLine();
 
 
                                 while (!AdditionalCheck.checkEmail(email)) {
                                     out.println("Neodgovarajuća forma email-a !");
-                                    out.println("Unesi ponovo (email) | 0: Izlaz :\n");
+                                    out.println("Unesi ponovo (email) | 0: Izlaz :");
                                     email = in.readLine();
                                     if (email.equals("0"))
                                         break opcijeGMSwitch;
                                 }
 
 
-                                out.println("Trka (1 - Maraton | 2 - Trka na 10 km | 3 - Polumaraton)\n");
+                                out.println("Unesi trku (1 - Maraton | 2 - Trka na 10 km | 3 - Polumaraton):");
                                 String idTrke = in.readLine();
 
 
                                 while (!idTrke.equals("1") && !idTrke.equals("2") && !idTrke.equals("3")) {
                                     out.println("ID maratona neodgovarajući !");
-                                    out.println("Unesi ponovo (ID) | 0: Izlaz :\n");
+                                    out.println("Unesi ponovo (ID) | 0: Izlaz :");
                                     idTrke = in.readLine();
                                     if (idTrke.equals("0"))
                                         break opcijeGMSwitch;
                                 }
 
-                                out.println("Izaberi veličinu majice (S, M, L, XL):\n");
+                                out.println("Unesi veličinu majice (S, M, L, XL):");
 
                                 String vmString = in.readLine();
                                 while (!vmString.equals("S") && !vmString.equals("M") && !vmString.equals("L") && !vmString.equals("XL")) {
                                     out.println("Nepostojeća veličina majice !");
-                                    out.println("Unesi ponovo (veličina) | 0: Izlaz :\n");
+                                    out.println("Unesi ponovo (veličina) | 0: Izlaz :");
                                     vmString = in.readLine();
                                     if (vmString.equals("0"))
                                         break opcijeGMSwitch;
@@ -214,6 +198,19 @@ class ObradaNiti extends Thread{
                                     Trka trka = null;
 
                                     trka = kn.controller.getTrkaById(Long.parseLong(idTrke));
+
+
+                                    LocalDateTime datumVremeStarta =trka.getDatumVremeStarta();
+                                    LocalDateTime sada = LocalDateTime.now();
+
+                                    long preostaloSati =Duration.between(sada,datumVremeStarta).toHours();
+                                    if (preostaloSati<=48) {
+                                        out.println("Ostalo je manje od 48 sati do starta trke, stoga, nije više moguće prijavite se za istu !\n");
+                                        break opcijeGMSwitch;
+                                    }
+
+
+
                                     /// Na kraju pozovi operaciju za kreiranje unosa prijave
 
                                     boolean dodanaPrijava = kn.controller.addPrijavaUcesnik(ucesnikPoJMBG,trka,vm);
@@ -241,7 +238,6 @@ class ObradaNiti extends Thread{
                                     out.println("Datum prijave: " + prijavaUcesnik.getDatumPrijave());
                                     out.println("Plaćanje startnine: " + (prijavaUcesnik.isPlacaStartninu() ? "DA" : "NE"));
                                     out.println("KRAJ FAJLA");
-                                    out.println(""); // your existing end-of-block empty line
 
 
 
@@ -255,13 +251,13 @@ class ObradaNiti extends Thread{
                             case 3: {
                                 try {
 
-                                    out.println("Unesi JMBG:\n");
+                                    out.println("Unesi JMBG:");
                                     String JMBG = in.readLine();
 
 
                                     while (!AdditionalCheck.checkJMBG(JMBG)) {
                                         out.println("JMBG mora da sadrži 13 karaktera, prva dva su dani, druga dva mesec, naredna tri godina rođenja osobe !");
-                                        out.println("Unesi ponovo (JMBG) | 0: Izlaz :\n");
+                                        out.println("Unesi ponovo (JMBG) | 0: Izlaz :");
                                         JMBG = in.readLine();
                                         if (JMBG.equals("0")) {
                                             break opcijeGMSwitch;
@@ -270,13 +266,13 @@ class ObradaNiti extends Thread{
 
 
 
-                                    out.println("Unesi email:\n");
+                                    out.println("Unesi email:");
                                     String email = in.readLine();
 
 
                                     while (!AdditionalCheck.checkEmail(email)) {
                                         out.println("Neodgovarajuća forma email-a !");
-                                        out.println("Unesi ponovo (email) | 0: Izlaz :\n");
+                                        out.println("Unesi ponovo (email) | 0: Izlaz :");
                                         email = in.readLine();
                                         if (email.equals("0"))
                                             break opcijeGMSwitch;
@@ -284,7 +280,6 @@ class ObradaNiti extends Thread{
 
 
                                     Ucesnik ucesnikPoJMBG = kn.controller.getUcesnikByJMBG(JMBG);
-                                    System.out.println(ucesnikPoJMBG);
                                     if (!ucesnikPoJMBG.getEmail().equals(email) ) {
                                         out.println("Email-u korisnika ne odgovara JMBG, pokušajte ponovo !\n");
                                         break opcijeGMSwitch;
@@ -305,7 +300,6 @@ class ObradaNiti extends Thread{
                                             status=StatusPrijave.ZAVRSENA;
                                         else
                                             status=StatusPrijave.U_OBRADI;
-                                        System.out.println(status);
 
                                         out.println((i+1)+".    Naziv: " + prijaveUcesnika.get(i).getIdTrka().getNaziv());
                                         out.println("Datum i vreme starta:" + datumVremeStarta);
@@ -313,9 +307,10 @@ class ObradaNiti extends Thread{
                                         out.println("Status prijave:" + status);
                                     }
 
-                                    out.println("");
+//                                    out.println("");
                                 } catch (Exception e) {
-                                    e.printStackTrace();
+//                                    e.printStackTrace();
+                                    out.println(e.getMessage()+"\n");
                                 }
 
                                 break;

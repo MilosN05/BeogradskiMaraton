@@ -21,41 +21,48 @@ public class Main {
 
 
 
-            System.out.println("\n" + in.readLine() + "\n");
-
             while (true) {
+                String line;
 
+                while ((line = in.readLine()) != null) {
 
-
-
-                System.out.println("Čekamo da server pošalje odgovor ...\n");
-                String odgovorServera = in.readLine();
-
-                while (!odgovorServera.equalsIgnoreCase("")) {
-                    System.out.println(odgovorServera);
-
-                    if (odgovorServera.equals("kraj"))
+                    if (line.equals("kraj"))
                         return;
 
-                    if (odgovorServera.startsWith("POČETAK FAJLA")) {
-                        PrintWriter pw = new PrintWriter(new File(odgovorServera.substring(15)));
+                    if (line.startsWith("POČETAK FAJLA")) {
+                        PrintWriter pw = new PrintWriter(new File(line.substring(15)));
 
-                        while (!odgovorServera.equalsIgnoreCase("")) {
-                            pw.println(odgovorServera);
-                            odgovorServera=in.readLine();
+                        while (!line.equals("KRAJ FAJLA")) {
+                            pw.println(line);
+                            line = in.readLine();
 
                         }
                         pw.flush();
                         pw.close();
+                        continue;
 
                     }
-                    odgovorServera=in.readLine();
-                }
-                System.out.println();
 
-                String odgovor = bf.readLine();
-                out.println(odgovor);
+                    if (line.startsWith("Unesi")) {
+                        break;
+                    }
+                    System.out.println(line);
+                }
+
+                if (line==null) {
+                    System.out.println("Server se odvezao.");
+                    return;
+                }
+
+
+                System.out.print(line);
+                String response = bf.readLine();
+                out.println(response);
+
+
             }
+
+
 
         } catch (Exception e) {
             throw new RuntimeException(e);
