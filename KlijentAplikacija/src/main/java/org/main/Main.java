@@ -6,6 +6,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.net.ConnectException;
 import java.net.Socket;
 
 
@@ -64,8 +65,12 @@ public class Main {
 
 
 
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        }
+        catch (ConnectException ce) {
+            System.out.println("Server nije pokrenut na datoj ip adresi i portu !");
+        }
+        catch (Exception e) {
+            System.out.println(e.getMessage());
         }
 
     }

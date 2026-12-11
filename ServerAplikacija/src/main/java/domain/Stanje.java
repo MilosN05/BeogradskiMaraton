@@ -2,6 +2,7 @@ package domain;
 
 public enum Stanje {
     MENI_GOSTA,
+    MENI_KORISNIKA,
     BRZA_PRIJAVA,
     REGISTRACIJA,
     LOGIN,

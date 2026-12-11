@@ -1,5 +1,7 @@
 package logic.so.additional;
 
+import java.io.BufferedReader;
+import java.io.PrintWriter;
 import java.time.LocalDate;
 
 public class AdditionalCheck {
@@ -42,6 +44,13 @@ public class AdditionalCheck {
         email = email.trim();
 
         return email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+
+    public static String readLineInput(String string) {
+        if (string==null || string.isEmpty())
+            return null;
+        return string;
     }
 
 
