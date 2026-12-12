@@ -28,6 +28,15 @@ public class Controller {
         return DBUcesnik.getUcesnikByJMBG(JMBG,databaseRepository);
     }
 
+    public boolean insertUcesnik(Ucesnik ucesnik) throws Exception{
+        return DBUcesnik.insertUcesnik(ucesnik,databaseRepository);
+    }
+
+    public boolean logInUcesnik(String korisnickoIme, String sifra) throws Exception {
+        return DBUcesnik.logInUcesnik(korisnickoIme,sifra,databaseRepository);
+    }
+
+
     public Trka getTrkaById(long id) throws  Exception {
         return DBTrka.getTrkaById(id,databaseRepository);
     }
@@ -43,4 +52,5 @@ public class Controller {
     public List<PrijavaUcesnik> getPrijaveByJMBG(String JMBG) throws Exception {
         return DBPrijavaUcesnik.getPrijaveByJMBG(JMBG,databaseRepository);
     }
+
 }

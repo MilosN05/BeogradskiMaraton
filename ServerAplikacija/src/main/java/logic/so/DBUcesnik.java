@@ -1,5 +1,6 @@
 package logic.so;
 
+import domain.PrijavaUcesnik;
 import domain.Trka;
 import domain.Ucesnik;
 import repository.DatabaseRepository;
@@ -30,4 +31,55 @@ public class DBUcesnik {
             throw new Exception(e);
         }
     }
+
+
+    synchronized public static boolean insertUcesnik(Ucesnik ucesnik, DatabaseRepository db) throws Exception{
+        db.connect();
+        try {
+            String query = "INSERT INTO Ucesnik VALUES (?,?,?,?,?,?)";
+
+            PreparedStatement preparedStatement = db.connection.prepareStatement(query);
+
+
+
+            preparedStatement.setString(1, ucesnik.getKorisnickoIme());
+            preparedStatement.setString(2, ucesnik.getSifra());
+            preparedStatement.setString(3, ucesnik.getJMBG());
+            preparedStatement.setString(4, ucesnik.getIme());
+            preparedStatement.setString(5, ucesnik.getPrezime());
+            preparedStatement.setString(6,ucesnik.getEmail());
+
+            int izvrsenje = preparedStatement.executeUpdate();
+
+            if (izvrsenje>0) {
+                db.commit();
+                return true;
+            }
+            return false;
+
+
+        } catch (Exception e) {
+            System.out.println("Greška prilikom registracije korisnika, sazivanje rollback-a !");
+            db.rollback();
+            throw new Exception(e);
+        }
+
+
+    }
+
+    public static boolean logInUcesnik(String korisnickoIme, String sifra, DatabaseRepository db) throws Exception{
+        db.connect();
+        try {
+            String query= "SELECT * FROM Ucesnik WHERE KorisnickoIme='"+ korisnickoIme+"' AND Sifra='"+sifra+"'";
+
+            Statement st = db.connection.createStatement();
+
+            ResultSet rs = st.executeQuery(query);
+
+            return rs.next();
+        } catch (Exception e) {
+            throw new Exception(e);
+        }
+    }
+
 }

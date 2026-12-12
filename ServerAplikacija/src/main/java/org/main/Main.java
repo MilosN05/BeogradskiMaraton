@@ -5,6 +5,7 @@ import com.mysql.cj.jdbc.SuspendableXAConnection;
 import domain.*;
 import logic.Controller;
 import logic.so.additional.AdditionalCheck;
+import logic.so.mm.OutM;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -69,7 +70,7 @@ class KreiranjeNiti {
 class ObradaNiti extends Thread{
     Socket socketK;
     KreiranjeNiti kn;
-    String ime;
+    String username;
     BufferedReader in;
     PrintWriter out;
     Stanje trenutnoStanje;
@@ -87,6 +88,7 @@ class ObradaNiti extends Thread{
             in = new BufferedReader(new InputStreamReader(socketK.getInputStream()));
             out = new PrintWriter(socketK.getOutputStream(), true);
 
+
             trenutnoStanje=Stanje.MENI_GOSTA;
             out.println("Dobrodošao, uspešno si se povezao na server !\n\n");
 
@@ -95,17 +97,8 @@ class ObradaNiti extends Thread{
 
                     switch (trenutnoStanje) {
                         case MENI_GOSTA -> {
-                            out.println("\t\t\t\t\t\t\tGLAVNI MENI (GOST)\n\t1: Slobodna mesta | 2: Brza prijava | 3: Dosadašnje prjiave | 4: Registracija  | 5: Login | 0: Izlaz");
-                            out.println("Unesi odgovor:");
-                            String odgovorKorisnik = AdditionalCheck.readLineInput(in.readLine()).trim();
-                            int odgovorKorisnikInt;
 
-                            try {
-                                odgovorKorisnikInt = Integer.parseInt(odgovorKorisnik);
-                            } catch (NumberFormatException e) {
-                                out.println("Odgovor mora biti jedanod ponuđenih brojeva !");
-                                odgovorKorisnikInt = 0;
-                            }
+                            int odgovorKorisnikInt = OutM.userMenu(out,in,"GOST");
 
                             opcijeGMSwitch:
                             switch (odgovorKorisnikInt) {
@@ -362,6 +355,48 @@ class ObradaNiti extends Thread{
                                             break opcijeGMSwitch;
                                     }
 
+
+                                    ///sazovi operaciju za registrovanje
+                                    Ucesnik ucesnik = new Ucesnik(sifra,korisnickoIme,JMBG,ime,prezime,email);
+
+                                    try {
+                                        boolean usKreirano = kn.controller.insertUcesnik(ucesnik);
+
+                                        if (usKreirano)
+                                            out.println("Uspešno kreiran dati korisnik, možete se ulogovati.\n");
+                                        else
+                                            out.println("Neuspešno kreiranje korisnika sa datim podacima.\n");
+                                    } catch (Exception e) {
+                                        out.println(e.getMessage() + "\n");
+                                    }
+
+                                    break;
+                                }
+
+                                case 5: {
+                                    out.println("Unesi korisničko ime (username):");
+                                    String korisnickoIme = AdditionalCheck.readLineInput(in.readLine()).trim();
+
+                                    out.println("Unesi šifru (password):");
+                                    String sifra = AdditionalCheck.readLineInput(in.readLine()).trim();
+
+                                    //sazovi operaciju za logovanje
+                                    //ako su parametri tacni, ucitaj novi meni, tj meni za korisnike koji su ulogovani
+
+
+                                    try {
+                                        boolean usUlogovano = kn.controller.logInUcesnik(korisnickoIme,sifra);
+
+                                        if (usUlogovano) {
+                                            out.println("Uspešno ste se ulogovali !.\n");
+                                            username=korisnickoIme;
+                                            trenutnoStanje=Stanje.MENI_KORISNIKA;
+                                        }
+                                        else
+                                            out.println("Neuspešno logovanje korisnika sa datim podacima.\n");
+                                    } catch (Exception e) {
+                                        out.println(e.getMessage() + "\n");
+                                    }
                                     break;
                                 }
 
@@ -373,7 +408,7 @@ class ObradaNiti extends Thread{
 
                         }
                         case MENI_KORISNIKA -> {
-
+                            OutM.userMenu(out,in,username);
                         }
                     }
                 }
@@ -385,6 +420,11 @@ class ObradaNiti extends Thread{
 
             catch (IOException ex) {
                 ex.printStackTrace();
+            }
+
+            catch (Exception ex) {
+                System.out.println("Najverovatnije nije uspostavljen tok za slanje ili prijem podataka !\n"+ex.getMessage());
+
             }
 
             finally {
