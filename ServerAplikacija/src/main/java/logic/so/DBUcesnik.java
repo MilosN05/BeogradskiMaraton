@@ -67,7 +67,7 @@ public class DBUcesnik {
 
     }
 
-    public static boolean logInUcesnik(String korisnickoIme, String sifra, DatabaseRepository db) throws Exception{
+    public static Ucesnik logInUcesnik(String korisnickoIme, String sifra, DatabaseRepository db) throws Exception{
         db.connect();
         try {
             String query= "SELECT * FROM Ucesnik WHERE KorisnickoIme='"+ korisnickoIme+"' AND Sifra='"+sifra+"'";
@@ -76,7 +76,9 @@ public class DBUcesnik {
 
             ResultSet rs = st.executeQuery(query);
 
-            return rs.next();
+            if (!rs.next())
+                return null;
+            return new Ucesnik(rs.getString("sifra"), rs.getString("korisnickoIme"), rs.getString("JMBG"),rs.getString("ime"),rs.getString("prezime"),rs.getString("email"));
         } catch (Exception e) {
             throw new Exception(e);
         }

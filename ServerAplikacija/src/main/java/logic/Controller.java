@@ -1,10 +1,7 @@
 package logic;
 
 import com.mysql.cj.protocol.a.DebugBufferingPacketReader;
-import domain.PrijavaUcesnik;
-import domain.Trka;
-import domain.Ucesnik;
-import domain.VelicinaMajice;
+import domain.*;
 import logic.so.DBPrijavaUcesnik;
 import logic.so.DBTrka;
 import logic.so.DBUcesnik;
@@ -32,7 +29,7 @@ public class Controller {
         return DBUcesnik.insertUcesnik(ucesnik,databaseRepository);
     }
 
-    public boolean logInUcesnik(String korisnickoIme, String sifra) throws Exception {
+    public Ucesnik logInUcesnik(String korisnickoIme, String sifra) throws Exception {
         return DBUcesnik.logInUcesnik(korisnickoIme,sifra,databaseRepository);
     }
 
@@ -41,8 +38,8 @@ public class Controller {
         return DBTrka.getTrkaById(id,databaseRepository);
     }
 
-    public boolean addPrijavaUcesnik(Ucesnik ucesnik, Trka trka, VelicinaMajice vm) throws Exception {
-        return DBPrijavaUcesnik.addPrijavaUcesnik(ucesnik,trka,vm,databaseRepository);
+    public boolean addPrijavaUcesnik(Ucesnik ucesnik, Trka trka, VelicinaMajice vm, StartniPaket sp) throws Exception {
+        return DBPrijavaUcesnik.addPrijavaUcesnik(ucesnik,trka,vm,sp,databaseRepository);
     }
 
     public PrijavaUcesnik getPrijavaByUcesnikAndTrka(Ucesnik ucesnik, Trka trka) throws Exception{

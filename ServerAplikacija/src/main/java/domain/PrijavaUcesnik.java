@@ -15,7 +15,7 @@ public class PrijavaUcesnik {
     public PrijavaUcesnik(Ucesnik JMBG, Trka idTrka, long startniBroj, VelicinaMajice velicinaMajice, LocalDate datumPrijave, boolean placaStartninu, StartniPaket startniPaket,LocalDate datumTrke) {
         this.JMBG = JMBG;
         this.idTrka = idTrka;
-        startniBroj = this.startniBroj;
+        this.startniBroj = startniBroj;
         this.velicinaMajice = velicinaMajice;
         this.datumPrijave = datumPrijave;
         this.placaStartninu = placaStartninu;
@@ -26,7 +26,7 @@ public class PrijavaUcesnik {
     public PrijavaUcesnik(Trka idTrka, long startniBroj, VelicinaMajice velicinaMajice, LocalDate datumPrijave, boolean placaStartninu, StartniPaket startniPaket,LocalDate datumTrke) {
 
         this.idTrka = idTrka;
-        startniBroj = this.startniBroj;
+        this.startniBroj = startniBroj;
         this.velicinaMajice = velicinaMajice;
         this.datumPrijave = datumPrijave;
         this.placaStartninu = placaStartninu;

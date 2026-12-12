@@ -12,17 +12,18 @@ import java.util.List;
 
 public class DBPrijavaUcesnik {
 
-    synchronized public static boolean addPrijavaUcesnik(Ucesnik ucesnik, Trka trka, VelicinaMajice vm, DatabaseRepository db) throws Exception{
+    synchronized public static boolean addPrijavaUcesnik(Ucesnik ucesnik, Trka trka, VelicinaMajice vm, StartniPaket sp, DatabaseRepository db) throws Exception{
         db.connect();
 
         try {
-            String query = "INSERT INTO PrijavaUcesnik(JMBG, idTrka,VelicinaMajice) VALUES (?,?,?)";
+            String query = "INSERT INTO PrijavaUcesnik(JMBG, idTrka,VelicinaMajice, StartniPaket) VALUES (?,?,?,?)";
 
             PreparedStatement preparedStatement = db.connection.prepareStatement(query);
 
             preparedStatement.setString(1, ucesnik.getJMBG());
             preparedStatement.setLong(2,trka.getId());
             preparedStatement.setString(3, vm.toString());
+            preparedStatement.setString(4, sp.toString());
 
             int executedQuery= preparedStatement.executeUpdate();
             if (executedQuery==1) {
