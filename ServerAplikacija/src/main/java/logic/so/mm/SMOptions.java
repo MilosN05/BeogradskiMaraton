@@ -138,7 +138,7 @@ public class SMOptions {
 
             StartniPaket startniPaket=StartniPaket.OBICAN;
             if (ucesnik!=null) {
-                out.println("Unesi da li želiš VIP startni paket ?, (da/ne):");
+                out.println("Unesite da li želite VIP startni paket ?, (da/ne):");
                 String uzmiVip = AdditionalCheck.readLineInput(in.readLine()).trim();
 
                 while (!uzmiVip.equalsIgnoreCase("da") && !uzmiVip.equalsIgnoreCase("ne")) {
@@ -268,10 +268,10 @@ public class SMOptions {
                     else
                         status = StatusPrijave.U_OBRADI;
 
-                    out.println((i + 1) + ".    Naziv: " + prijaveUcesnika.get(i).getIdTrka().getNaziv());
-                    out.println("Datum i vreme starta:" + datumVremeStarta);
-                    out.println("Veličina majice: " + prijaveUcesnika.get(i).getVelicinaMajice());
-                    out.println("Status prijave:" + status);
+                    out.println(("\t " + (i + 1) + ". " +  "Naziv: " + prijaveUcesnika.get(i).getIdTrka().getNaziv()));
+                    out.println("\t " + "Datum i vreme starta:" + datumVremeStarta);
+                    out.println("\t " + "Veličina majice: " + prijaveUcesnika.get(i).getVelicinaMajice());
+                    out.println("\t " + "Status prijave:" + status);
             }
 
         } catch (Exception e) {
@@ -390,5 +390,165 @@ public class SMOptions {
 
         return null;
     }
+
+    public static boolean odjavljivanjeOdTrke(Ucesnik ucesnik, PrintWriter out, BufferedReader in, Controller controller) throws Exception {
+        ///@apiNote
+        ///Napomena metoda vraća false ako nije došlo do prevremenog završetka od strane korisnika, u protivnom vraća true
+
+        if (out==null || in==null || controller==null)
+            throw new Exception("Ne postoji tok za slanje ili primanje podataka ili instanca za rad sa bazom!");
+
+
+        try {
+            List<PrijavaUcesnik> prijaveUcesnika = controller.getPrijaveByJMBG(ucesnik.getJMBG());
+
+
+
+
+
+                PrijavaUcesnik odabranaPrijava = odabirPrijaveUcesnika(ucesnik, out, in, controller, "od koje želite da se odjavite");
+                if (odabranaPrijava==null)
+                    return false;
+
+
+                LocalDateTime datumVremeStarta = odabranaPrijava.getIdTrka().getDatumVremeStarta();
+                LocalDateTime sada = LocalDateTime.now();
+
+                long preostaloSati = Duration.between(sada, datumVremeStarta).toHours();
+
+                if (preostaloSati<48) {
+                    out.println("Nije moguće otkazati prijavu za datu trku, preostalo je manje od 48 sati do iste ili je završena !\n");
+                }
+                else {
+
+
+                    boolean obrisana = controller.deletePrijavaUcesnik(odabranaPrijava);
+
+                    if (obrisana)
+                        out.println("Uspešno obrisana odabrana prijava !");
+                    else
+                        out.println("Neuspeh pri brisanju odabrane prijave !");
+                }
+
+        } catch (Exception e) {
+            out.println(e.getMessage()+"\n");
+        }
+
+        return false;
+    }
+
+//
+    public static boolean izmenaPrijaveNaTrku(Ucesnik ucesnik,PrintWriter out, BufferedReader in, Controller controller) throws Exception {
+        ///@apiNote
+        ///Napomena metoda vraća false ako nije došlo do prevremenog završetka od strane korisnika, u protivnom vraća true
+
+        if (out==null || in==null || controller==null)
+            throw new Exception("Ne postoji tok za slanje ili primanje podataka ili instanca za rad sa bazom!");
+
+
+        try {
+                PrijavaUcesnik odabranaPrijava = odabirPrijaveUcesnika(ucesnik, out, in, controller, "koju želite da ažurirate");
+                if (odabranaPrijava==null)
+                    return false;
+
+
+
+                LocalDateTime datumVremeStarta = odabranaPrijava.getIdTrka().getDatumVremeStarta();
+                LocalDateTime sada = LocalDateTime.now();
+
+                long preostaloSati = Duration.between(sada, datumVremeStarta).toHours();
+
+                if (preostaloSati<48) {
+                    out.println("Nije moguće ažurirati prijavu za datu trku, preostalo je manje od 48 sati do iste ili je završena !\n");
+                }
+                else {
+
+
+                    out.println("Unesi trku (1 - Maraton | 2 - Trka na 10 km | 3 - Polumaraton):");
+                    String idTrke = AdditionalCheck.readLineInput(in.readLine()).trim();
+
+                    while (!idTrke.equals("1") && !idTrke.equals("2") && !idTrke.equals("3")) {
+                        out.println("ID maratona neodgovarajući !");
+                        out.println("Unesi ponovo (ID) | 0: Izlaz :");
+                        idTrke = AdditionalCheck.readLineInput(in.readLine()).trim();
+                        ;
+                        if (idTrke.equals("0"))
+                            return true;
+                    }
+
+                    out.println("Unesi veličinu majice (S, M, L, XL):");
+
+                    String vmString = AdditionalCheck.readLineInput(in.readLine()).trim();
+
+                    while (!vmString.equals("S") && !vmString.equals("M") && !vmString.equals("L") && !vmString.equals("XL")) {
+                        out.println("Nepostojeća veličina majice !");
+                        out.println("Unesi ponovo (veličina) | 0: Izlaz :");
+                        vmString = AdditionalCheck.readLineInput(in.readLine()).trim();
+
+                        if (vmString.equals("0"))
+                            return true;
+                    }
+
+                    VelicinaMajice vm = VelicinaMajice.valueOf(vmString);
+
+
+                    Trka trka = controller.getTrkaById(Long.parseLong(idTrke));
+
+
+
+                    boolean izmenjena = controller.updatePrijavaUcesnik(odabranaPrijava, vm, trka);
+
+                    if (izmenjena)
+                        out.println("Uspešno izmenjena odabrana prijava !");
+                    else
+                        out.println("Neuspeh pri izmeni odabrane prijave !");
+                }
+            }
+         catch (Exception e) {
+            out.println(e.getMessage()+"\n");
+        }
+
+        return false;
+
+    }
+    private static PrijavaUcesnik odabirPrijaveUcesnika(Ucesnik ucesnik,PrintWriter out, BufferedReader in, Controller controller, String deoPoruke) throws Exception {
+        List<PrijavaUcesnik> prijaveUcesnika = controller.getPrijaveByJMBG(ucesnik.getJMBG());
+
+
+        if (prijaveUcesnika.isEmpty())
+            out.println("Nemate nijednu prijavu !\n");
+        else {
+            out.println("Aktivne prijave:\n");
+            for (int i = 0; i < prijaveUcesnika.size(); i++) {
+                PrijavaUcesnik prijava = prijaveUcesnika.get(i);
+                out.println("\t " + (i + 1) + ". " + prijava.getIdTrka().getNaziv() + " (" + prijava.getVelicinaMajice() + ", " + prijava.getStartniPaket() + ", " + prijava.getStartniBroj() + ")" + " - " + prijava.getIdTrka().getDatumVremeStarta());
+            }
+            out.println("\nUnesite trku " + deoPoruke +":");
+
+            String odabir = in.readLine();
+
+            int odabirInt;
+            while (true) {
+                try {
+                    odabirInt = Integer.parseInt(odabir);
+                    break;
+                } catch (NumberFormatException ne) {
+                    out.println("Pogrešan unos, unos mora biti ceo broj !");
+                    out.println("Unesi ponovo (jednu od mogućih opcija) | 0: Izlaz:");
+                    odabir = in.readLine();
+
+                    if (odabir.equals("0"))
+                        return null;
+                }
+            }
+
+
+            return prijaveUcesnika.get(odabirInt - 1);
+
+        }
+        return null;
+    }
+
+
 
 }

@@ -154,6 +154,20 @@ class ObradaNiti extends Thread{
                                 }
 
                                 case 4: {
+                                    boolean  korisnikSazvaoPrevremenIzlaz = SMOptions.izmenaPrijaveNaTrku(ucesnikA, out,in, kn.controller);
+
+
+                                    break;
+                                }
+
+                                case 5: {
+
+                                    boolean korisnikSazvaoPrevremenIzlaz =SMOptions.odjavljivanjeOdTrke(ucesnikA,out,in,kn.controller);
+
+                                    break;
+                                }
+
+                                case 6: {
                                     ucesnikA=null;
                                     trenutnoStanje=Stanje.MENI_GOSTA;
 

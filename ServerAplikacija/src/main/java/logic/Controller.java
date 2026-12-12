@@ -42,12 +42,21 @@ public class Controller {
         return DBPrijavaUcesnik.addPrijavaUcesnik(ucesnik,trka,vm,sp,databaseRepository);
     }
 
+    public boolean deletePrijavaUcesnik(PrijavaUcesnik pu) throws Exception {
+        return DBPrijavaUcesnik.deletePrijavaUcesnik(pu,databaseRepository);
+    }
+
     public PrijavaUcesnik getPrijavaByUcesnikAndTrka(Ucesnik ucesnik, Trka trka) throws Exception{
         return DBPrijavaUcesnik.getPrijavaByUcesnikAndTrka(ucesnik,trka,databaseRepository);
     }
 
     public List<PrijavaUcesnik> getPrijaveByJMBG(String JMBG) throws Exception {
         return DBPrijavaUcesnik.getPrijaveByJMBG(JMBG,databaseRepository);
+    }
+
+    synchronized public boolean updatePrijavaUcesnik(PrijavaUcesnik pu, VelicinaMajice vm, Trka trka) throws Exception{
+        return DBPrijavaUcesnik.updatePrijavaUcesnik(pu,vm,trka,databaseRepository);
+
     }
 
 }

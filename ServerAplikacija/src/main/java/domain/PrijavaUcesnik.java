@@ -23,16 +23,16 @@ public class PrijavaUcesnik {
         this.datumTrke = datumTrke;
     }
 
-    public PrijavaUcesnik(Trka idTrka, long startniBroj, VelicinaMajice velicinaMajice, LocalDate datumPrijave, boolean placaStartninu, StartniPaket startniPaket,LocalDate datumTrke) {
-
-        this.idTrka = idTrka;
-        this.startniBroj = startniBroj;
-        this.velicinaMajice = velicinaMajice;
-        this.datumPrijave = datumPrijave;
-        this.placaStartninu = placaStartninu;
-        this.startniPaket = startniPaket;
-        this.datumTrke = datumTrke;
-    }
+//    public PrijavaUcesnik(PrijavaUcesnik oldPrijavaUcesnik, VelicinaMajice velicinaMajice ,Trka idTrka) {
+//        this.JMBG = oldPrijavaUcesnik.JMBG;
+//        this.idTrka = idTrka;
+//        this.startniBroj = oldPrijavaUcesnik.startniBroj;
+//        this.velicinaMajice = velicinaMajice;
+//        this.datumPrijave = oldPrijavaUcesnik.datumPrijave;
+//        this.placaStartninu = oldPrijavaUcesnik.placaStartninu;
+//        this.startniPaket = oldPrijavaUcesnik.startniPaket;
+//        this.datumTrke = oldPrijavaUcesnik.datumTrke;
+//    }
 
     public Ucesnik getJMBG() {
         return JMBG;
